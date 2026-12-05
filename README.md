@@ -45,7 +45,7 @@ brew install michael-denyer/tap/open-pstack
 
 The shared `~/.agents/skills` directory (id `skills`) is never chosen by default, because Codex and OpenCode read it as well as their own plugin and would load each skill twice. Choose it for Gemini CLI, Prime Agent, or DeepSeek Harness.
 
-Muse, Grok Build, MiniMax Code, Antigravity, Vibe, and the shared skills directory install from a local copy of the plugin, so no clone is needed. `open-pstack` stages the copy that ships with it at `~/.local/share/open-pstack/pstack`, or under `XDG_DATA_HOME` when that is set, and stages a copy without `agents/` at `pstack-agy` beside `pstack` for Antigravity. To update, upgrade the installer (`npm update -g open-pstack` or `brew upgrade open-pstack`) and run `open-pstack` again. That refreshes the staged copy, so the shared skills links pick up the new version and any new skills. Plugins that a harness installed itself update through that harness, as its section below describes. See [Install with open-pstack](docs/reference.md#install-with-open-pstack) for uninstalling.
+Muse, Grok Build, MiniMax Code, Antigravity, Vibe, FreeHand, and the shared skills directory install from a local copy of the plugin, so no clone is needed. `open-pstack` stages the copy that ships with it at `~/.local/share/open-pstack/pstack`, or under `XDG_DATA_HOME` when that is set, and stages a copy without `agents/` at `pstack-agy` beside `pstack` for Antigravity. To update, upgrade the installer (`npm update -g open-pstack` or `brew upgrade open-pstack`) and run `open-pstack` again. That refreshes the staged copy, so the shared skills links pick up the new version and any new skills. Plugins that a harness installed itself update through that harness, as its section below describes. See [Install with open-pstack](docs/reference.md#install-with-open-pstack) for uninstalling.
 
 ### One harness at a time
 
@@ -274,12 +274,34 @@ Use the [shared skills installation](#other-harnesses) below to link each pstack
 Or, without a clone: `npx open-pstack --only skills`.
 
 </details>
+<a id="freehand"></a>
+<details>
+<summary><strong>FreeHand (skills-only)</strong></summary>
+
+Run in your terminal:
+
+```shell
+git clone https://github.com/michael-denyer/pstack-claude
+cd pstack-claude
+mkdir -p ~/.freehand/skills
+for s in plugins/pstack/skills/*/; do
+  target=~/.freehand/skills/"$(basename "$s")"
+  test -e "$target" || test -L "$target" || ln -s "$(pwd)/$s" "$target"
+done
+```
+
+Unless `FREEHAND_HOME` is set, FreeHand looks for its skills under `~/.freehand/skills/`. To update, run `git pull` in the clone, then run the `for` loop again to link skills added since the last run. In a folder you trust, FreeHand also reads `.agents/skills/` and `.freehand/skills/` from the repository and the current directory. With no standing instruction, ask for `poteto-mode` by name, and use the [FreeHand mapping](plugins/pstack/skills/poteto-mode/references/freehand-tools.md). This skills-only installation adds no native FreeHand bundle, Pi extension, routing hook, or role sheet; add a standing instruction to `~/.freehand/AGENTS.md` to route non-trivial tasks to `poteto-mode`.
+
+Or, without a clone: `npx open-pstack --only freehand`.
+
+</details>
+
 
 <a id="other-harnesses"></a>
 <details>
 <summary><strong>Other harnesses</strong></summary>
 
-Gemini CLI, Prime Agent, DeepSeek Harness skills-only installs, and skills-only Codex installs read skills from `~/.agents/skills/`. Run in your terminal:
+Gemini CLI, Prime Agent, DeepSeek Harness skills-only installs, and skills-only Codex installs read skills from `~/.agents/skills/`. FreeHand reads skills from `~/.freehand/skills/` (id `freehand`). Run in your terminal:
 
 ```shell
 git clone https://github.com/michael-denyer/pstack-claude

@@ -336,6 +336,30 @@ export const RUNTIMES = [
     hookSources: () => [],
   },
   {
+    name: "FreeHand",
+    mapping: "freehand-tools.md",
+    modelNames: freehandModelNamesSection,
+    windowsHook: { form: "none", why: "no hook: the skills-only integration ships the skill tree and nothing that runs" },
+    sheetReaders: { none: "no sheet reader: freehand-tools.md says this integration has no automatic per-role sheet reader" },
+    // FreeHand loads personal skills from ~/.freehand/skills and project skills from the
+    // folders its first message lists; a repo checkout is asked about when the folder is trusted.
+    reflect: {
+      folder: "`.agents/skills/<skill>/`",
+      stated: "Before approval, show its destination, `.agents/skills/<skill>/`",
+    },
+    sessionHookOff: { form: "none", why: "no hook: the skills-only integration ships the skill tree and nothing that runs" },
+    wakeUp: [
+      {
+        when: "any session",
+        answer: "unable",
+        stated: "count a session as unable to wake itself",
+      },
+    ],
+    // Skills-only: FreeHand reads ~/.freehand/skills (and a trusted repository's
+    // .agents/skills and .freehand/skills); no native plugin manifest is needed.
+    hookSources: () => [],
+  },
+  {
     name: "OpenCode 2",
     mapping: "opencode-tools.md",
     modelNames: openCodeModelNamesSection,
@@ -902,6 +926,23 @@ export function ompModelNamesSection() {
     "OMP's own `modelRoles` and `task.agentModelOverrides` through its configuration interface, preserving unrelated " +
     "settings. Use only models listed by the active installation; do not copy Claude model aliases into OMP. " +
     "If the available agent roster cannot select distinct models for a requested panel, report that limitation."
+  );
+}
+
+export function freehandModelNamesSection(models) {
+  return (
+    "FreeHand selects provider and model at session start (`freehand models` lists what the provider new " +
+    "sessions use; `freehand models --provider <provider>` lists another provider's). Do not pass Claude " +
+    "Code model aliases or other runtimes' IDs to FreeHand merely because the parent runs on that provider; " +
+    "pass what `freehand models` lists, with `freehand --model <id> --effort <level> -p \"<brief>\"` at dispatch. " +
+    "Omit `--model` to start a child on the provider's default.\n\n" +
+    `Roles used by ${roleSkills(models).map(code).join(", ")} are prompt responsibilities, not FreeHand models. ` +
+    `Diverse-model panels (${panelSkills(models)}) require distinct available models, on distinct families when the ` +
+    "provider lists allow; report when they cannot. Do not manufacture diversity by relabeling the same model.\n\n" +
+    "This skills-only integration has no automatic per-role sheet reader. FreeHand loads the person's record of " +
+    "role choices as ordinary text in `~/.freehand/AGENTS.md` (and the trusted repository's `AGENTS.md`); dispatch " +
+    "children with `freehand --model <id>` to match it, as `setup-pstack` tells the person to. When the record is " +
+    "absent, children run on the default of the provider they were started with."
   );
 }
 

@@ -105,6 +105,9 @@ export const DECLARED = {
       "~/.claude/orchestrate": noStore("Grok Build"),
     },
   },
+  FreeHand: {
+    unmapped: { "~/.claude/orchestrate": noStore("FreeHand"), mcp__: MCP_DESKTOP_ONLY },
+  },
   "DeepSeek Harness": {
     words: {
       AskUserQuestion: "`ask_user_question`",
@@ -213,6 +216,8 @@ describe("declared mapping coverage", () => {
       "DeepSeek Harness: ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects",
       "DeepSeek Harness: ~/.claude/orchestrate",
       "DeepSeek Harness: mcp__",
+      "FreeHand: ~/.claude/orchestrate",
+      "FreeHand: mcp__",
       "OpenCode 2: ~/.claude/orchestrate",
       "OpenCode 2: mcp__",
       "Vibe: plugin-dev",

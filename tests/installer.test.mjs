@@ -67,7 +67,7 @@ const sections = readmeCommands();
 const ctx = { home: "/home/u", env: {}, platform: "linux", pluginDir: PLUGIN_DIR };
 
 describe("registry matches the README recipes", () => {
-  const withBin = HARNESSES.filter((h) => h.bin && !["minimax", "kimi", "vibe"].includes(h.id));
+  const withBin = HARNESSES.filter((h) => h.bin && !["minimax", "kimi", "vibe", "freehand"].includes(h.id));
   for (const harness of withBin) {
     test(`${harness.id} runs the README commands`, () => {
       // Claude Code's README uses the in-session /plugin form of the same commands.
@@ -140,6 +140,18 @@ describe("registry matches the README recipes", () => {
     expect(relative.to).toBe(join("/home/u", ".vibe", "plugins", "pstack"));
   });
 
+  test("freehand links each skill dir into ~/.freehand/skills", () => {
+    const freehand = HARNESSES.find((h) => h.id === "freehand");
+    expect(freehand.bin).toBe("freehand");
+    expect(freehand.steps({ ...ctx, env: {}, pluginDir: "/p" })).toEqual([
+      { kind: "link-skills", from: join("/p", "skills"), to: join("/home/u", ".freehand", "skills") },
+    ]);
+    expect(freehand.steps({ ...ctx, env: { FREEHAND_HOME: "/data/freehand" }, pluginDir: "/p" })).toEqual([
+      { kind: "link-skills", from: join("/p", "skills"), to: join("/data/freehand", "skills") },
+    ]);
+    expect(readme).toContain("~/.freehand/skills");
+  });
+
   test("skills links each skill dir into ~/.agents/skills", () => {
     expect(readme).toContain("mkdir -p ~/.agents/skills");
     const skills = HARNESSES.find((h) => h.id === "skills");
@@ -205,7 +217,7 @@ function writeStubs(root, bin, log, exitCodes) {
       `process.exit(Number(code));\n`,
   );
   const node = nodePath();
-  for (const name of ["claude", "codex", "pi", "copilot", "muse", "omp", "kimi", "grok", "mcode", "opencode", "agy", "vibe"]) {
+  for (const name of ["claude", "codex", "pi", "copilot", "muse", "omp", "kimi", "grok", "mcode", "opencode", "agy", "vibe", "freehand"]) {
     const code = exitCodes[name] ?? 0;
     if (onWindows) {
       const forward = name === "muse" ? `"%~1" "%~2" "%~3"` : "%*";

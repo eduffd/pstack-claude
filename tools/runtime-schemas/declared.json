@@ -8,7 +8,8 @@
     "Kimi Code CLI": "tools/runtime-schema-probe.mjs has no Kimi Code CLI probe",
     "DeepSeek Harness": "tools/runtime-schema-probe.mjs has no DeepSeek Harness probe",
     "OpenCode 2": "tools/runtime-schema-probe.mjs has no OpenCode 2 probe",
-    "Vibe": "tools/runtime-schema-probe.mjs has no Vibe probe"
+    "Vibe": "tools/runtime-schema-probe.mjs has no Vibe probe",
+    "FreeHand": "tools/runtime-schema-probe.mjs has no FreeHand probe"
   },
   "exceptions": [
     {

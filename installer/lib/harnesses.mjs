@@ -161,6 +161,19 @@ export const HARNESSES = [
     },
   },
   {
+    id: "freehand",
+    name: "FreeHand (skills-only)",
+    bin: "freehand",
+    needsBundle: true,
+    steps: ({ home, env, pluginDir }) => [
+      {
+        kind: "link-skills",
+        from: join(pluginDir, "skills"),
+        to: join(env.FREEHAND_HOME || join(home, ".freehand"), "skills"),
+      },
+    ],
+  },
+  {
     id: "skills",
     name: SKILLS_LABEL,
     bin: null,
